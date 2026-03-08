@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>8 Mart Sürprizi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400;600&display=swap');
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            margin: 0; padding: 0; font-family: 'Poppins', sans-serif;
+            background: #fff5f5; color: #333; text-align: center;
+            overflow: hidden; height: 100vh;
+        }
+
+        /* Giriş ve Kart Alanı */
+        .container {
+            height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; padding: 20px;
+        }
+
+        h1 { font-family: 'Dancing Script', cursive; font-size: 2.2rem; color: #d81b60; margin-bottom: 20px; }
+
+        /* Fotoğraf Kartı */
+        #photo-card {
+            display: none; width: 100%; max-width: 350px;
+            background: white; padding: 15px; border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            margin-bottom: 30px;
+        }
+
+        #photo-card img {
+            width: 100%; height: 400px; object-fit: cover;
+            border-radius: 15px; display: block;
+        }
+
+        .btn {
+            background-color: #d81b60; color: white; border: none;
+            padding: 15px 35px; font-size: 1.1rem; border-radius: 50px;
+            cursor: pointer; box-shadow: 0 5px 15px rgba(216, 27, 96, 0.3);
+            font-weight: 600; z-index: 10;
+        }
+
+        /* Final Görünümü */
+        #final-view {
+            display: none; overflow-y: auto; height: 100vh; padding: 40px 20px;
+        }
+        .mini-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px;
+        }
+        .mini-grid img { width: 100%; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop><source src="sarkimiz.mp3" type="audio/mpeg"></audio>
+
+    <div id="step-0" class="container">
+        <h1 class="animate__animated animate__heartBeat">8 Mart Dünya Kadınlar Günün Kutlu Olsun Sevdiğim ❤️</h1>
+        <p style="color: #666; margin-bottom: 30px;">Hayatıma kattığın güzellikler, yüzümdeki gülümsemenin sebebi olduğun için sana minnettarım. Sen sadece bugün değil, her gün benim en büyük şansımsın. İyi ki varsın... </p>
+        <button class="btn" onclick="startShow()">Başlayalım 🌹</button>
+    </div>
+
+    <div id="photo-step" class="container" style="display: none;">
+        <h2 id="card-title" style="font-family: 'Dancing Script'; color: #d81b60;">Anılarımıza Yolculuk...</h2>
+        <div id="photo-card" class="animate__animated">
+            <img id="main-photo" src="" alt="Anımız">
+        </div>
+        <button id="next-btn" class="btn" onclick="nextPhoto()">Sıradaki Anımız ➡️</button>
+    </div>
+
+    <div id="final-view">
+        <h1 style="font-size: 3rem;">İyi Ki Varsın!</h1>
+        <p>Tüm bu güzel anılar ve daha fazlası için teşekkür ederim.</p>
+        <div class="mini-grid" id="final-grid"></div>
+        <h2 style="font-family: 'Dancing Script'; margin-top: 30px; color: #d81b60;">Seni Çok Seviyorum ❤️</h2>
+    </div>
+
+    <script>
+        const photos = ["1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg", "6.jpg"];
+        let currentIndex = 0;
+
+        function startShow() {
+            document.getElementById('step-0').style.display = 'none';
+            document.getElementById('photo-step').style.display = 'flex';
+            document.getElementById('photo-card').style.display = 'block';
+            document.getElementById('bg-music').play();
+            updatePhoto();
+        }
+
+        function updatePhoto() {
+            const photoEl = document.getElementById('main-photo');
+            const card = document.getElementById('photo-card');
+            
+            // Yeni fotoğrafı yükle
+            photoEl.src = photos[currentIndex];
+            
+            // Giriş animasyonu ekle
+            card.classList.remove('animate__fadeInRight', 'animate__fadeOutLeft');
+            void card.offsetWidth; // Animasyonu resetle
+            card.classList.add('animate__fadeInRight');
+
+            if (currentIndex === photos.length - 1) {
+                document.getElementById('next-btn').innerText = "Hepsini Gör ❤️";
+            }
+        }
+
+        function nextPhoto() {
+            if (currentIndex < photos.length - 1) {
+                const card = document.getElementById('photo-card');
+                card.classList.add('animate__fadeOutLeft'); // Eskisi giderken animasyon
+                
+                setTimeout(() => {
+                    currentIndex++;
+                    updatePhoto();
+                }, 500);
+            } else {
+                showFinal();
+            }
+        }
+
+        function showFinal() {
+            document.getElementById('photo-step').style.display = 'none';
+            const finalView = document.getElementById('final-view');
+            const finalGrid = document.getElementById('final-grid');
+            
+            photos.forEach(src => {
+                const img = document.createElement('img');
+                img.src = src;
+                finalGrid.appendChild(img);
+            });
+
+            finalView.style.display = 'block';
+            document.body.style.overflow = 'auto'; // Kaydırmayı aç
+        }
+    </script>
+</body>
+</html>
